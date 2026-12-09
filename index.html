@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB-100 + AB-620 — 4-Week Study Plan</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #1b1f2a; line-height: 1.45; }
+  header { background: #0f2a5c; color: #fff; padding: 28px 18px 22px; }
+  header .wrap, main { max-width: 860px; margin: 0 auto; }
+  header h1 { font-size: 1.55rem; margin-bottom: 6px; }
+  header p { opacity: .88; font-size: .95rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); padding: 5px 11px; border-radius: 999px; font-size: .82rem; }
+  .progress-box { background: #fff; border-radius: 12px; padding: 14px 16px; margin: 18px auto 4px; max-width: 860px; box-shadow: 0 1px 4px rgba(15,42,92,.10); }
+  .progress-top { display: flex; justify-content: space-between; font-size: .9rem; font-weight: 600; margin-bottom: 8px; }
+  .bar { height: 12px; background: #e4e9f4; border-radius: 999px; overflow: hidden; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #2563eb, #16a34a); width: 0%; transition: width .3s; }
+  main { padding: 6px 14px 50px; }
+  h2.week { margin: 26px 2px 10px; font-size: 1.15rem; color: #0f2a5c; }
+  h2.week span { font-weight: 400; color: #5b6478; font-size: .92rem; }
+  .day { background: #fff; border-radius: 12px; padding: 15px 16px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(15,42,92,.08); border-left: 5px solid #2563eb; }
+  .day.exam { border-left-color: #d97706; background: #fffaf0; }
+  .day.light { border-left-color: #94a3b8; }
+  .day-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+  .day-head h3 { font-size: 1.02rem; }
+  .day-head .date { color: #5b6478; font-size: .87rem; white-space: nowrap; }
+  .badge { font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; }
+  .badge.light-b { background: #e2e8f0; color: #475569; }
+  ul.topics { list-style: none; margin: 10px 0 4px; }
+  ul.topics li { display: flex; align-items: flex-start; gap: 9px; padding: 5px 0; border-bottom: 1px dashed #edf0f7; }
+  ul.topics li:last-child { border-bottom: none; }
+  .tbtns { display: flex; gap: 5px; flex-shrink: 0; margin-top: 1px; }
+  .tbtns button { border: 1px solid #cbd5e1; background: #fff; border-radius: 7px; font-size: .74rem; padding: 3px 8px; cursor: pointer; color: #334155; }
+  .tbtns button.on-done { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .tbtns button.on-know { background: #2563eb; border-color: #2563eb; color: #fff; }
+  li.done span.t { color: #16a34a; text-decoration: line-through; }
+  li.know span.t { color: #2563eb; text-decoration: line-through; }
+  .links { margin-top: 9px; font-size: .88rem; }
+  .links div { margin: 3px 0; }
+  .links .lbl { font-weight: 700; color: #0f2a5c; }
+  .links a { color: #2563eb; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  footer { text-align: center; color: #5b6478; font-size: .82rem; padding: 0 16px 34px; }
+  #reset { background: none; border: none; color: #94a3b8; font-size: .8rem; cursor: pointer; text-decoration: underline; margin-top: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🎯 AB-620 → AB-100: 4-Week Study Plan</h1>
+    <p>Microsoft Certified: AI Agent Builder Associate, then Agentic AI Business Solutions Architect Expert. ~2 hrs/day, 2–3 topics/day. Mark each topic <b>Done</b> or <b>Know it</b> (skip) — progress saves on this device.</p>
+    <div class="meta">
+      <span class="chip">📅 Thu Dec 10, 2026 – Wed Jan 6, 2027</span>
+      <span class="chip">📝 AB-620 exam: Wed Dec 16</span>
+      <span class="chip">📝 AB-100 exam: Wed Jan 6</span>
+      <span class="chip">💲 $165 + $165 = $330</span>
+      <span class="chip">✅ Pass mark: 700/1000</span>
+    </div>
+  </div>
+</header>
+<div style="padding: 0 14px;">
+  <div class="progress-box">
+    <div class="progress-top"><span id="pText">0 of 70 topics cleared</span><span id="pPct">0%</span></div>
+    <div class="bar"><div id="pBar"></div></div>
+    <button id="reset">Reset progress</button>
+  </div>
+</div>
+<main id="plan"></main>
+<footer>Built for Rahul · Official materials from Microsoft Learn · Videos linked per topic · AB-620 note: exam objectives change Dec 18, 2026 — this plan sits the exam Dec 16, on the current outline.</footer>
+<script>
+const WEEKS = [
+{ title: "Week 1 — AB-620: Copilot Studio Agent Builder", sub: "Dec 10–16 · the prerequisite", days: [
+{ d:1, date:"Thu, Dec 10, 2026", title:"Copilot Studio refresher — build a test agent", topics:["Agent anatomy, environments & licensing","Build one test agent end-to-end"],
+  mats:[["Course AB-620T00: Design and build integrated AI agent solutions in Copilot Studio","https://learn.microsoft.com/en-us/training/courses/ab-620t00"],["Create your first agent in Microsoft Copilot Studio (Learn module)","https://learn.microsoft.com/en-us/training/modules/power-virtual-agents-create-online-workshop"]],
+  video:["Create your first agent in Copilot Studio — Microsoft Learn Shows","https://learn.microsoft.com/en-us/shows/mastering-copilot-studio/create-first-agent-copilot-studio"] },
+{ d:2, date:"Fri, Dec 11, 2026", title:"Knowledge sources & generative answers", topics:["Knowledge sources: websites, SharePoint, files, Dataverse","Generative answers settings & grounding"],
+  mats:[["Upload files as a knowledge source (Copilot Studio docs)","https://learn.microsoft.com/en-ie/microsoft-copilot-studio/knowledge-add-file-upload"],["AB-620T00 course — knowledge & integration paths","https://learn.microsoft.com/en-us/training/courses/ab-620t00"]],
+  video:["Grounding Agents with SharePoint","https://www.youtube.com/watch?v=TSN_P1Fp1eQ"] },
+{ d:3, date:"Sat, Dec 12, 2026", title:"Topics & orchestration", topics:["Classic topics, triggers & variables","Generative orchestration & fallback","Adaptive Cards in topics"],
+  mats:[["Explore AI capabilities in Copilot Studio (orchestration, generative answers, fallback)","https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/ai-capabilities"],["AB-620 study guide","https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-620"]],
+  video:["AB-620 D1.3: Configure Topics (Part 3 of 9)","https://www.youtube.com/watch?v=4dxA6nPFYKo"] },
+{ d:4, date:"Sun, Dec 13, 2026", title:"Actions, connectors & tools", topics:["Agent flows & Power Automate from topics","Connector & REST API tools","AI prompt tools & MCP tools"],
+  mats:[["Use shared tools from the Tools page (prompts, agent flows, MCP, connectors, REST API)","https://learn.microsoft.com/en-us/microsoft-copilot-studio/library-add-actions"],["Explore the Copilot Studio integration landscape (Learn module)","https://learn.microsoft.com/en-us/training/modules/design-enterprise-integration-strategies-agents-copilot-studio/2-explore-integration-landscape"]],
+  video:["AB-620 18/29: REST APIs as Tools","https://www.youtube.com/watch?v=3UIdJacUxOw"] },
+{ d:5, date:"Mon, Dec 14, 2026", title:"Multi-agent, publishing & analytics", topics:["Child agents & connected agents","Agent2Agent (A2A) protocol","Channels, publishing & analytics"],
+  mats:[["Add other agents — child, connected, A2A (overview)","https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents"],["Connect to an agent over the A2A protocol","https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent"],["Monitor agent performance in Copilot Studio","https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-summary"]],
+  video:["How to Build a Copilot Studio Orchestrator Agent (Multi-Agent)","https://www.youtube.com/watch?v=yoxcWGDj2GI"],
+  extra:[["Integrate an existing agent in Copilot Studio — AB-620 Exam Prep (The Data Community)","https://thedatacommunity.org/2026/07/07/integrate-an-existing-agent-in-copilot-studio-ab-620-exam-prep/"]] },
+{ d:6, date:"Tue, Dec 15, 2026", title:"AB-620 practice & weak spots", topics:["Study-guide checklist review","Practice questions; fix every miss"],
+  mats:[["AB-620 study guide","https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-620"],["Exam sandbox — know the interface","https://aka.ms/examdemo"]],
+  video:["AB-620 Practice Questions #5 — AI Agent Builder Exam Prep (2026)","https://www.youtube.com/watch?v=kM62RJm_DMc"],
+  extra:[["AB-620 Exam Prep Hub — notes + four 30-question practice exams (The Data Community)","https://thedatacommunity.org/2026/07/07/exam-prep-hub-for-ab-620-designing-and-building-integrated-ai-agent-solutions-in-copilot-studio/"],["CertifyDeck — AB-620 sample questions with explanations","https://www.certifydeck.com/en/certifications/ab-620/sample-questions"]] },
+{ d:7, date:"Wed, Dec 16, 2026", title:"EXAM DAY — AB-620", exam:true, topics:["Sit AB-620: AI Agent Builder Associate","Add the badge to LinkedIn"],
+  mats:[["Schedule / manage the exam (certification page)","https://learn.microsoft.com/en-us/credentials/certifications/ai-agent-builder-associate/?practice-assessment-type=certification#certification-take-the-exam"]],
+  video:["Don't Take the AB-620 Exam Without Watching This","https://www.youtube.com/watch?v=DENJcvsUR18"] },
+]},
+{ title: "Week 2 — AB-100: Plan (35–40% of exam)", sub: "Dec 17–23", days: [
+{ d:8, date:"Thu, Dec 17, 2026", title:"Requirements analysis", topics:["Where agents fit: task automation","Agent use cases: analytics & decision-making"],
+  mats:[["Business plan for AI agents — Cloud Adoption Framework","https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan"],["AB-100 learning path: Architect AI solutions for business productivity","https://learn.microsoft.com/en-us/training/paths/architect-agentic-ai-business-solutions/"]],
+  video:["AB-100 Full Course 2026 — Lesson 1: Analyzing requirements (3:02)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:9, date:"Fri, Dec 18, 2026", title:"Grounding data quality", topics:["The 5 dimensions: accuracy, relevance, timeliness, cleanliness, availability","Making business data available to other AI systems"],
+  mats:[["Review data for grounding (Learn unit — exact AB-100 objective)","https://learn.microsoft.com/en-us/training/modules/analyze-requirements-ai-powered-business-solutions/3-review-data-grounding-accuracy-relevance-timeliness-cleanliness-availability/"],["Ground AI using trusted data (Learn unit)","https://learn.microsoft.com/en-us/training/modules/build-effective-generative-ai-solutions-organization/3-ground-ai-using-trusted-data"]],
+  video:["AB-100 Full Course — Lesson 1: grounding-data review segment","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:10, date:"Sat, Dec 19, 2026", title:"AI strategy — CAF & AI Center of Excellence", topics:["Cloud Adoption Framework: AI adoption process","AI Center of Excellence: elements & setup"],
+  mats:[["Establish an AI Center of Excellence — Cloud Adoption Framework","https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/center-of-excellence"],["AB-100 learning path — AI strategy module","https://learn.microsoft.com/en-us/training/paths/architect-agentic-ai-business-solutions/"]],
+  video:["AB-100 Full Course — Lesson 2: AI strategy and adoption (8:06)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:11, date:"Sun, Dec 20, 2026", title:"Platform strategy", topics:["M365 Copilot vs Copilot Studio vs Microsoft Foundry","Build custom agent vs extend M365 Copilot","Design a multi-agent solution"],
+  mats:[["Design a multi-agent solution (Learn unit — platform decision framework)","https://learn.microsoft.com/en-us/training/modules/design-overall-ai-strategy-business-solutions/4-design-multi-agent-solution"]],
+  video:["AB-100 Full Course — Lesson 3: Choosing how to build (13:32)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:12, date:"Mon, Dec 21, 2026", title:"Models & prompts", topics:["When to build custom models & use small language models","Prompt library guidelines","Prompt engineering guidelines & techniques"],
+  mats:[["Provide prompt engineering guidelines and techniques (Learn unit)","https://learn.microsoft.com/en-us/training/modules/design-overall-ai-strategy-business-solutions/12-provide-prompt-engineering-guidelines-techniques"],["Microsoft Foundry capability reference (models, SLMs, fine-tuning)","https://learn.microsoft.com/en-us/azure/foundry/concepts/capability-reference"]],
+  video:["AB-100 Full Course — Lesson 4: Prompts, costs and ROI — prompts half (19:10)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:13, date:"Tue, Dec 22, 2026", title:"ROI, TCO & build/buy/extend", topics:["ROI criteria incl. total cost of ownership","Build vs buy vs extend analysis","Model router: routing requests to the right model"],
+  mats:[["Evaluate ROI criteria incl. TCO (Learn unit)","https://learn.microsoft.com/en-us/training/modules/evaluate-costs-benefits-ai-powered-business-solution/2-roi-criteria-ai-powered-business-solution-including-total-cost-ownership"],["What is model router in Microsoft Foundry?","https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router?view=foundry-classic"]],
+  video:["AB-100 Full Course — Lesson 4: costs & ROI half (19:10)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:14, date:"Wed, Dec 23, 2026", title:"Plan domain review + practice", topics:["Re-read Plan skills in the study guide","Practice questions; fix every miss"],
+  mats:[["AB-100 study guide — Plan domain","https://aka.ms/AB100-StudyGuide"]],
+  video:["AB-100 Full Course — Domain 1 practice: 12 questions (24:17)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"],
+  extra:[["Cert Espresso — AB-100 practice questions with explanations","https://certespresso.com/ab-100/practice/"]] },
+]},
+{ title: "Week 3 — AB-100: Design (30–35% of exam)", sub: "Dec 24–30", days: [
+{ d:15, date:"Thu, Dec 24, 2026", title:"Agent types", topics:["Task agents & prompt/response agents","Autonomous agents & event triggers"],
+  mats:[["Autonomous triggers in Copilot Studio (Learn module)","https://learn.microsoft.com/en-us/training/modules/autonomous-agents-online-workshop/autonomous-triggers"],["Add triggers to an agent (autonomous agents docs)","https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger"]],
+  video:["Autonomous Agent in Copilot Studio: Build AI that works FOR YOU — Pragmatic Works","https://www.youtube.com/watch?v=_qzBIo6iZrA"] },
+{ d:16, date:"Fri, Dec 25, 2026 🎄", title:"Copilot Studio design — light review day", light:true, topics:["Orchestration choice: NLP vs CLU vs generative","Instructions & fallback behavior for generative orchestration"],
+  mats:[["Explore AI capabilities in Copilot Studio (orchestration modes compared)","https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/ai-capabilities"],["Configure high-quality instructions for generative orchestration","https://learn.microsoft.com/et-ee/microsoft-copilot-studio/guidance/generative-mode-guidance"]],
+  video:["AB-100 Full Course — Lesson 6: Designing agents in Copilot Studio (38:02)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:17, date:"Sat, Dec 26, 2026", title:"Foundry design", topics:["Propose Foundry Tools for a requirement","Custom models & fine-tuning in Foundry","Data processing for grounding"],
+  mats:[["Microsoft Foundry capability reference (tools, models, knowledge)","https://learn.microsoft.com/en-us/azure/foundry/concepts/capability-reference"],["Customize a model with fine-tuning (Foundry)","https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/fine-tuning"]],
+  video:["Microsoft Foundry — Microsoft Mechanics tour","https://www.youtube.com/watch?v=C6rxEGJay70"],
+  extra:[["Microsoft Foundry custom models & Foundry Tools selection — AB-100 guide (Open Exam Prep)","https://open-exam-prep.com/study-guides/ab-100/agent-extensibility-mcp-computer-use/foundry-custom-models-and-tools"]] },
+{ d:18, date:"Sun, Dec 27, 2026", title:"Extensibility", topics:["MCP servers as agent tools in Copilot Studio","Computer Use in Copilot Studio","M365 Copilot agents; reasoning & voice mode"],
+  mats:[["Add an MCP server to your agent as a tool","https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-mcp-server"],["Use shared tools from the Tools page (MCP & Computer Use)","https://learn.microsoft.com/en-us/microsoft-copilot-studio/library-add-actions"]],
+  video:["AB-100 Full Course — Lesson 8: Extending AI solutions (54:21)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:19, date:"Mon, Dec 28, 2026", title:"Dynamics 365, part 1 — your gap", topics:["Copilot in D365 Sales: business terms & customization","Copilot connectors for D365 Sales","Agents for Contact Center channels","Copilot in D365 Customer Service"],
+  mats:[["Design AI agents for business solutions — module summary (D365 terms, customization, connectors, Contact Center)","https://learn.microsoft.com/en-us/training/modules/design-ai-agents-business-solutions/21-summary"],["Overview of agents in Dynamics 365 Contact Center / Customer Service","https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/overview-bots"]],
+  video:["AB-100 Exam Prep: Dynamics 365 AI — Sales & Customer Service | Ep. 6","https://www.youtube.com/watch?v=IrcCbdUudZw"] },
+{ d:20, date:"Tue, Dec 29, 2026", title:"Dynamics 365, part 2 — your gap", topics:["AI features in D365 Finance & Supply Chain","Prebuilt agents across D365 apps","Copilot for Sales & Copilot for Service configuration","Power Platform AI Hub"],
+  mats:[["Orchestrate AI features in D365 Finance and Supply Chain (Learn unit)","https://learn.microsoft.com/en-us/training/modules/orchestrate-configuration-prebuilt-agents-apps/2-orchestrate-ai-features-dynamics-365-apps-finance-supply-chain"],["Agents, Copilot, and AI capabilities in Dynamics 365 apps (overview)","https://learn.microsoft.com/mt-mt/dynamics365/copilot/ai-get-started"]],
+  video:["AB-100 Exam Prep: Dynamics 365 AI — Finance, Supply Chain & Controls | Ep. 7","https://www.youtube.com/watch?v=JKEpIZ-rjOw"] },
+{ d:21, date:"Wed, Dec 30, 2026", title:"Design review + practice", topics:["Power Platform Well-Architected Framework for intelligent workloads","Practice questions; fix every miss"],
+  mats:[["Apply the Power Platform Well-Architected Framework (Learn unit)","https://learn.microsoft.com/en-us/training/modules/design-ai-agents-business-solutions/15-apply-power-platform-well-architected-framework"]],
+  video:["AB-100 Practice Questions: Domain 2 (Design) — 15 Explained","https://www.youtube.com/watch?v=TVvsqIdiUU0"],
+  extra:[["Apply the Power Platform Well-Architected Framework — AB-100 Deep Dive (CertifyTheCloud)","https://www.certifythecloud.com/resources/apply-the-microsoft-power-platform-well-architected-framewor-ab-100-deep-dive-core-mechanics"]] },
+]},
+{ title: "Week 4 — AB-100: Deploy (20–25% of exam) + Exam", sub: "Dec 31 – Jan 6", days: [
+{ d:22, date:"Thu, Dec 31, 2026", title:"Monitoring & tuning", topics:["Agent performance metrics & telemetry interpretation","Tuning from backlog & user feedback"],
+  mats:[["Monitor agent performance in Copilot Studio","https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-summary"],["Monitor Copilot Studio agent usage and adoption (Learn unit)","https://learn.microsoft.com/en-us/training/modules/understand-features-copilot-studio-agents/monitor-agent-usage"]],
+  video:["AB-100 Full Course — Lesson 10: Monitoring and tuning (1:09:56)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:23, date:"Fri, Jan 1, 2027 🎉", title:"Testing agents — light review day", light:true, topics:["Agent test strategy, metrics & evaluation sets","Validation criteria for custom models (groundedness, relevance)"],
+  mats:[["Run evaluations and view results (Copilot Studio)","https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-results"],["RAG evaluators for generative AI — Microsoft Foundry","https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"]],
+  video:["AB-100 Full Course — Lesson 11: Testing AI solutions (1:14:54)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:24, date:"Sat, Jan 2, 2027", title:"ALM for agents, models & data", topics:["ALM strategy for Copilot Studio agents (solutions & pipelines)","ALM for Foundry agents, custom models & data"],
+  mats:[["Establish an ALM strategy — Copilot Studio guidance","https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/alm"]],
+  video:["AB-100 Full Course — Lessons 12–13: ALM (1:20:20 / 1:25:53)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"],
+  extra:[["Add existing agents to a solution — solutions-based ALM with practice questions (The Data Community)","https://thedatacommunity.org/2026/07/07/add-existing-agents-to-a-solution-ab-620-exam-prep/"]] },
+{ d:25, date:"Sun, Jan 3, 2027", title:"Security, governance & responsible AI", topics:["Agent & model security; prompt-manipulation defense","Data residency, access controls & audit trails","Responsible AI principles & governance for agents"],
+  mats:[["Apply responsible AI principles to agent design (Learn unit)","https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/2-apply-responsible-ai-principles-agent-design/?ns-enrollment-type=learningpath&ns-enrollment-id=learn.wwl.evaluate-publish-manage-agents-github-copilot-copilot-studio"],["Specify security requirements for AI workloads (identity, content safety, prompt-attack protection)","https://learn.microsoft.com/en-us/training/modules/specify-requirements-securing-saas-paas-iaas-services/6-evaluate-ai-services-security/?ns-enrollment-type=learningpath&ns-enrollment-id=learn.wwl.sc-100-design-security-solutions-infrastructure"]],
+  video:["AB-100 Full Course — Lessons 14–15: Securing & governing agents; Responsible AI (1:31:17 / 1:36:33)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:26, date:"Mon, Jan 4, 2027", title:"Full practice assessment #1", topics:["Timed full practice run","Re-study every miss the same day"],
+  mats:[["AB-100 exam page — official practice assessment linked here","https://learn.microsoft.com/credentials/certifications/exams/ab-100/"],["AB-100 study guide","https://aka.ms/AB100-StudyGuide"]],
+  video:["AB-100 Full Course — Domain 3 practice: 12 questions (1:42:03)","https://www.youtube.com/watch?v=eo9O2SqgwzQ"],
+  extra:[["Cert Espresso — AB-100 hub: free full practice test (134 questions) + video course","https://certespresso.com/ab-100/"]] },
+{ d:27, date:"Tue, Jan 5, 2027", title:"Full practice assessment #2 + final skim", topics:["Second timed practice run — target 80%+","Final skim of the AB-100 study guide"],
+  mats:[["AB-100 study guide (final skim)","https://aka.ms/AB100-StudyGuide"],["Cert Espresso — AB-100 practice questions (timed run)","https://certespresso.com/ab-100/practice/"]],
+  video:["AB-100 Full Course — intro + rewatch your weakest-domain lesson","https://www.youtube.com/watch?v=eo9O2SqgwzQ"] },
+{ d:28, date:"Wed, Jan 6, 2027", title:"EXAM DAY — AB-100", exam:true, topics:["Sit AB-100: Agentic AI Business Solutions Architect","Add the Expert badge to LinkedIn 🎉"],
+  mats:[["Schedule / manage the exam — Exam AB-100 page","https://learn.microsoft.com/credentials/certifications/exams/ab-100/"],["Exam sandbox — last-minute interface check","https://aka.ms/examdemo"]],
+  video:["AB-100 Exam Prep: AI Business Solutions Architect Mindset | Ep. 1","https://www.youtube.com/watch?v=pdvCtC7AQds"] },
+]},
+];
+const KEY = "ab100-plan-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { state = {}; }
+const main = document.getElementById("plan");
+let total = 0, idSeq = 0;
+WEEKS.forEach(w => {
+  const h = document.createElement("h2");
+  h.className = "week";
+  h.innerHTML = w.title + " <span>" + w.sub + "</span>";
+  main.appendChild(h);
+  w.days.forEach(day => {
+    const card = document.createElement("section");
+    card.className = "day" + (day.exam ? " exam" : "") + (day.light ? " light" : "");
+    let html = '<div class="day-head"><h3>Day ' + day.d + " — " + day.title + (day.exam ? ' <span class="badge">EXAM</span>' : "") + (day.light ? ' <span class="badge light-b">LIGHT DAY</span>' : "") + '</h3><span class="date">' + day.date + "</span></div>";
+    html += '<ul class="topics">';
+    day.topics.forEach(t => {
+      const id = "t" + (idSeq++); total++;
+      html += '<li data-id="' + id + '"><span class="t">' + t + '</span><span class="tbtns"><button data-act="done">✓ Done</button><button data-act="know">⏭ Know it</button></span></li>';
+    });
+    html += "</ul>";
+    html += '<div class="links">';
+    day.mats.forEach(m => { html += '<div><span class="lbl">📘 Material:</span> <a href="' + m[1] + '" target="_blank" rel="noopener">' + m[0] + "</a></div>"; });
+    if (day.video) html += '<div><span class="lbl">🎥 Video:</span> <a href="' + day.video[1] + '" target="_blank" rel="noopener">' + day.video[0] + "</a></div>";
+    if (day.extra) day.extra.forEach(m => { html += '<div><span class="lbl">⭐ Extra prep:</span> <a href="' + m[1] + '" target="_blank" rel="noopener">' + m[0] + "</a></div>"; });
+    html += "</div>";
+    card.innerHTML = html;
+    main.appendChild(card);
+  });
+});
+function refresh() {
+  let cleared = 0;
+  document.querySelectorAll("li[data-id]").forEach(li => {
+    const s = state[li.dataset.id];
+    li.classList.toggle("done", s === "done");
+    li.classList.toggle("know", s === "know");
+    li.querySelector('[data-act="done"]').classList.toggle("on-done", s === "done");
+    li.querySelector('[data-act="know"]').classList.toggle("on-know", s === "know");
+    if (s) cleared++;
+  });
+  document.getElementById("pText").textContent = cleared + " of " + total + " topics cleared";
+  const pct = total ? Math.round(cleared / total * 100) : 0;
+  document.getElementById("pPct").textContent = pct + "%";
+  document.getElementById("pBar").style.width = pct + "%";
+}
+document.querySelectorAll("li[data-id] button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const li = btn.closest("li"), act = btn.dataset.act, id = li.dataset.id;
+    state[id] = (state[id] === act) ? undefined : act;
+    if (!state[id]) delete state[id];
+    localStorage.setItem(KEY, JSON.stringify(state));
+    refresh();
+  });
+});
+document.getElementById("reset").addEventListener("click", () => {
+  if (confirm("Reset all progress?")) { state = {}; localStorage.removeItem(KEY); refresh(); }
+});
+refresh();
+</script>
+</body>
+</html>
