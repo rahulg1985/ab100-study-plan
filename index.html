@@ -90,6 +90,17 @@ const WEEK_TITLES = [
   ["Week 3 — AB-100: Design (30–35% of exam)", "Dec 24–30"],
   ["Week 4 — AB-100: Deploy (20–25% of exam) + Exam", "Dec 31 – Jan 6"],
 ];
+let homeScroll = 0, currentView = "home";
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+function updateProgress() {
+  let total = 0, cleared = 0;
+  DAYS.forEach(d => d.topics.forEach((t, ti) => { total++; if (S.status[tid(d.day, ti)]) cleared++; }));
+  const pct = total ? Math.round(cleared / total * 100) : 0;
+  const c = document.getElementById("pcount"), p = document.getElementById("ppct"), f = document.getElementById("pfill");
+  if (c) c.textContent = cleared + " of " + total + " topics cleared";
+  if (p) p.textContent = pct + "%";
+  if (f) f.style.width = pct + "%";
+}
 function quizScore(id) {
   const q = S.quiz[id]; if (!q) return null;
   const day = DAYS[Math.floor(id.slice(1).split("t")[0]) - 1];
@@ -102,8 +113,8 @@ function renderHome() {
   let h = '<header><div class="wrap"><h1>🎯 AB-620 → AB-100: 4-Week Study Plan</h1>'
     + '<p>Tap any topic to open its page: what to go through, hands-on tasks, and a 12-question practice test. Mark topics <b>Done</b> or <b>Know it</b> — progress saves on this device.</p>'
     + '<div class="meta"><span class="chip">📅 Thu Dec 10, 2026 – Wed Jan 6, 2027</span><span class="chip">📝 AB-620: Wed Dec 16</span><span class="chip">📝 AB-100: Wed Jan 6</span><span class="chip">💲 $330 total</span><span class="chip">✅ Pass: 700/1000</span></div></div></header>'
-    + '<main><div class="progress-box"><div class="progress-top"><span>' + cleared + ' of ' + total + ' topics cleared</span><span>' + pct + '%</span></div>'
-    + '<div class="bar"><div style="width:' + pct + '%"></div></div><button id="reset">Reset progress</button></div>';
+    + '<main><div class="progress-box"><div class="progress-top"><span id="pcount">' + cleared + ' of ' + total + ' topics cleared</span><span id="ppct">' + pct + '%</span></div>'
+    + '<div class="bar"><div id="pfill" style="width:' + pct + '%"></div></div><button type="button" id="reset">Reset progress</button></div>';
   DAYS.forEach((d, di) => {
     if (di % 7 === 0) { const w = WEEK_TITLES[di / 7]; h += '<h2 class="week">' + w[0] + ' <span>' + w[1] + '</span></h2>'; }
     h += '<section class="day' + (d.exam ? " exam" : "") + (d.light ? " light" : "") + '">'
@@ -116,22 +127,36 @@ function renderHome() {
         let c = 0; t.questions.forEach((qq, qi) => { if (q[qi] === qq.answer) c++; });
         qb = '<span class="qscore">Quiz ' + c + '/' + t.questions.length + '</span>';
       }
-      h += '<div class="trow ' + st + '"><a class="tname" href="#/topic/' + d.day + '/' + ti + '">' + esc(t.name) + ' <span class="arr">›</span></a>' + qb
-        + '<span class="tbtns"><button data-s="done" data-id="' + id + '" class="' + (st === "done" ? "on-done" : "") + '">✓ Done</button>'
-        + '<button data-s="know" data-id="' + id + '" class="' + (st === "know" ? "on-know" : "") + '">⏭ Know it</button></span></div>';
+      h += '<div class="trow ' + st + '" data-id="' + id + '"><a class="tname" href="#/topic/' + d.day + '/' + ti + '">' + esc(t.name) + ' <span class="arr">›</span></a>' + qb
+        + '<span class="tbtns"><button type="button" data-s="done" data-id="' + id + '" class="' + (st === "done" ? "on-done" : "") + '">✓ Done</button>'
+        + '<button type="button" data-s="know" data-id="' + id + '" class="' + (st === "know" ? "on-know" : "") + '">⏭ Know it</button></span></div>';
     });
     h += '</section>';
   });
   h += '</main>';
   document.getElementById("app").innerHTML = h;
-  document.getElementById("reset").addEventListener("click", () => { if (confirm("Reset all progress and quiz answers?")) { S = { status: {}, quiz: {} }; save(); renderHome(); } });
+  document.getElementById("reset").addEventListener("click", () => {
+    if (!confirm("Reset all progress and quiz answers?")) return;
+    S = { status: {}, quiz: {} }; save();
+    document.querySelectorAll(".trow").forEach(r => { r.classList.remove("done", "know"); const q = r.querySelector(".qscore"); if (q) q.remove(); });
+    document.querySelectorAll(".tbtns button").forEach(x => x.classList.remove("on-done", "on-know"));
+    updateProgress();
+  });
   document.querySelectorAll(".tbtns button").forEach(b => b.addEventListener("click", () => {
     const id = b.dataset.id, act = b.dataset.s;
     S.status[id] = (S.status[id] === act) ? undefined : act;
     if (!S.status[id]) delete S.status[id];
-    save(); renderHome();
+    save();
+    const st = S.status[id] || "";
+    const row = b.closest(".trow");
+    row.classList.remove("done", "know");
+    if (st) row.classList.add(st);
+    row.querySelectorAll(".tbtns button").forEach(x => {
+      x.classList.toggle("on-done", st === "done" && x.dataset.s === "done");
+      x.classList.toggle("on-know", st === "know" && x.dataset.s === "know");
+    });
+    updateProgress();
   }));
-  window.scrollTo(0, 0);
 }
 function renderTopic(dayNum, ti) {
   const d = DAYS[dayNum - 1], t = d.topics[ti], id = tid(dayNum, ti), st = S.status[id] || "";
@@ -146,7 +171,7 @@ function renderTopic(dayNum, ti) {
     + (d.video ? '<div><span class="lbl">🎥 Video:</span> <a href="' + d.video[1] + '" target="_blank" rel="noopener">' + esc(d.video[0]) + '</a></div>' : "")
     + (d.extra ? d.extra.map(m => '<div><span class="lbl">⭐ Extra prep:</span> <a href="' + m[1] + '" target="_blank" rel="noopener">' + esc(m[0]) + '</a></div>').join("") : "")
     + '</div>'
-    + '<div class="statusrow"><button data-s="done" class="' + (st === "done" ? "on-done" : "") + '">✓ Mark Done</button><button data-s="know" class="' + (st === "know" ? "on-know" : "") + '">⏭ Know it — skip</button></div>'
+    + '<div class="statusrow"><button type="button" data-s="done" class="' + (st === "done" ? "on-done" : "") + '">✓ Mark Done</button><button type="button" data-s="know" class="' + (st === "know" ? "on-know" : "") + '">⏭ Know it — skip</button></div>'
     + '</section>'
     + '<section class="tcard"><h2>📝 Practice test — ' + t.questions.length + ' questions</h2><div class="scoreline" id="score"></div>';
   t.questions.forEach((qq, qi) => {
@@ -155,11 +180,11 @@ function renderTopic(dayNum, ti) {
     qq.options.forEach((op, oi) => {
       let cls = "";
       if (chosen !== undefined) { if (oi === qq.answer) cls = "correct"; else if (oi === chosen) cls = "wrong"; }
-      h += '<button class="opt ' + cls + '" data-q="' + qi + '" data-o="' + oi + '"' + (chosen !== undefined ? " disabled" : "") + '>' + "ABCD"[oi] + '. ' + esc(op) + '</button>';
+      h += '<button type="button" class="opt ' + cls + '" data-q="' + qi + '" data-o="' + oi + '"' + (chosen !== undefined ? " disabled" : "") + '>' + "ABCD"[oi] + '. ' + esc(op) + '</button>';
     });
     h += '<div class="why' + (chosen !== undefined ? " show" : "") + '">' + (chosen !== undefined ? (chosen === qq.answer ? "✅ Correct. " : "❌ Correct answer: " + "ABCD"[qq.answer] + ". ") + esc(qq.why) : "") + '</div></div>';
   });
-  h += '<button id="retake">↺ Retake test</button></section></main>';
+  h += '<button type="button" id="retake">↺ Retake test</button></section></main>';
   document.getElementById("app").innerHTML = h;
   function updateScore() {
     const qq = S.quiz[id] || {};
@@ -169,22 +194,52 @@ function renderTopic(dayNum, ti) {
   }
   updateScore();
   document.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    const qi = +b.dataset.q, oi = +b.dataset.o, qq = t.questions[qi];
     if (!S.quiz[id]) S.quiz[id] = {};
-    S.quiz[id][+b.dataset.q] = +b.dataset.o;
-    save(); renderTopic(dayNum, ti);
+    if (S.quiz[id][qi] !== undefined) return;
+    S.quiz[id][qi] = oi;
+    save();
+    const box = b.closest(".q");
+    box.querySelectorAll(".opt").forEach(x => {
+      x.disabled = true;
+      if (+x.dataset.o === qq.answer) x.classList.add("correct");
+      else if (+x.dataset.o === oi) x.classList.add("wrong");
+    });
+    const why = box.querySelector(".why");
+    why.textContent = (oi === qq.answer ? "✅ Correct. " : "❌ Correct answer: " + "ABCD"[qq.answer] + ". ") + qq.why;
+    why.classList.add("show");
+    updateScore();
   }));
-  document.getElementById("retake").addEventListener("click", () => { delete S.quiz[id]; save(); renderTopic(dayNum, ti); });
+  document.getElementById("retake").addEventListener("click", () => {
+    delete S.quiz[id]; save();
+    document.querySelectorAll(".opt").forEach(x => { x.disabled = false; x.classList.remove("correct", "wrong"); });
+    document.querySelectorAll(".why").forEach(w => { w.classList.remove("show"); w.textContent = ""; });
+    updateScore();
+  });
   document.querySelectorAll(".statusrow button").forEach(b => b.addEventListener("click", () => {
     const act = b.dataset.s;
     S.status[id] = (S.status[id] === act) ? undefined : act;
     if (!S.status[id]) delete S.status[id];
-    save(); renderTopic(dayNum, ti);
+    save();
+    const st2 = S.status[id] || "";
+    document.querySelectorAll(".statusrow button").forEach(x => {
+      x.classList.toggle("on-done", st2 === "done" && x.dataset.s === "done");
+      x.classList.toggle("on-know", st2 === "know" && x.dataset.s === "know");
+    });
   }));
   window.scrollTo(0, 0);
 }
 function route() {
   const m = location.hash.match(/^#\/topic\/(\d+)\/(\d+)/);
-  if (m) renderTopic(+m[1], +m[2]); else renderHome();
+  if (m) {
+    if (currentView === "home") homeScroll = window.scrollY;
+    renderTopic(+m[1], +m[2]);
+    currentView = "topic";
+  } else {
+    renderHome();
+    currentView = "home";
+    window.scrollTo(0, homeScroll);
+  }
 }
 window.addEventListener("hashchange", route);
 route();
